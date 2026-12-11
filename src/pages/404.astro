@@ -1,0 +1,22 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page Not Found" description="The page you are looking for could not be found.">
+  <section class="section nf">
+    <div class="container nf__inner">
+      <span class="eyebrow">Error 404</span>
+      <h1 class="h1">This page could not be located</h1>
+      <p class="lead">The page may have moved or no longer exists. Continue to our homepage or speak with an advisor.</p>
+      <div class="nf__actions">
+        <a href={url('/')} class="btn btn--caps">Return Home <Icon name="arrow_forward" class="icon--arrow" /></a>
+        <a href={url('/contact')} class="btn btn--gold btn--caps">Contact Us</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf__inner { display: grid; justify-items: center; text-align: center; gap: 20px; max-width: 640px; padding-block: 48px; }
+  .nf__actions { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+</style>

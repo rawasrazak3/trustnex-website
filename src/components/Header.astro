@@ -1,0 +1,105 @@
+---
+import { url, stripBase } from '../lib/url';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav } from '../data/site';
+
+const path = stripBase(Astro.url.pathname);
+const isActive = (href: string) => {
+  const target = stripBase(href);
+  return target === '/' ? path === '/' : path.startsWith(target);
+};
+---
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <Logo />
+
+    <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+      <ul class="site-nav__list">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} class:list={['site-nav__link', { 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href={url('/contact#consultation')} class="btn site-nav__cta">Get a Free Consultation</a>
+    </nav>
+
+    <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-menu-toggle>
+      <span class="sr-only">Open menu</span>
+      <Icon name="menu" class="menu-toggle__open" />
+      <Icon name="close" class="menu-toggle__close" />
+    </button>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(247, 249, 251, 0.94);
+    backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow .25s ease;
+  }
+  .site-header.is-scrolled { box-shadow: 0 6px 24px -12px rgba(14, 28, 47, 0.25); }
+  .site-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: var(--header-h); }
+  .site-nav { display: flex; align-items: center; gap: 48px; flex: 1; justify-content: flex-end; }
+  .site-nav__list { display: flex; gap: 40px; margin-right: auto; margin-left: auto; }
+  .site-nav__link {
+    position: relative; font-size: 0.9375rem; font-weight: 500; color: var(--ink-2); padding-block: 6px;
+    transition: color .2s ease;
+  }
+  .site-nav__link::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--gold);
+    transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  .site-nav__link:hover { color: var(--ink); }
+  .site-nav__link:hover::after, .site-nav__link.is-active::after { transform: scaleX(1); }
+  .site-nav__link.is-active { color: var(--gold); }
+  .site-nav__cta { min-height: 44px; padding: 10px 24px; }
+
+  .menu-toggle { display: none; width: 44px; height: 44px; border-radius: var(--radius); place-items: center; color: var(--navy); }
+  .menu-toggle .icon { font-size: 28px; }
+  .menu-toggle__close { display: none; }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__open { display: none; }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__close { display: inline-block; }
+
+  @media (max-width: 1024px) {
+    .menu-toggle { display: grid; }
+    .site-nav {
+      position: absolute; left: 0; right: 0; top: 100%;
+      flex-direction: column; align-items: stretch; gap: 16px;
+      padding: 16px var(--gutter) 28px;
+      background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
+      opacity: 0; visibility: hidden; transform: translateY(-8px);
+      transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    }
+    .site-nav.is-open { opacity: 1; visibility: visible; transform: none; }
+    .site-nav__list { flex-direction: column; gap: 0; margin: 0; }
+    .site-nav__link { display: block; padding: 14px 0; font-size: 1.0625rem; border-bottom: 1px solid var(--line); }
+    .site-nav__link::after { display: none; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    toggle?.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('is-open', open);
+    const label = toggle?.querySelector('.sr-only');
+    if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+  };
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  window.matchMedia('(min-width: 1025px)').addEventListener('change', (e) => { if (e.matches) setOpen(false); });
+</script>

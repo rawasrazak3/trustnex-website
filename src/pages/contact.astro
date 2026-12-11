@@ -1,0 +1,306 @@
+---
+import { url } from '../lib/url';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, divisions } from '../data/site';
+
+const mapSrc = `https://maps.google.com/maps?q=${encodeURIComponent(site.mapQuery)}&z=14&output=embed`;
+
+const faqs = [
+  {
+    q: 'How quickly can product or ministry approvals be completed?',
+    a: 'Standard ministry verifications with the Ministry of Industry &amp; Advanced Technology (MoIAT), Emirates Authority for Standardization and Metrology (ESMA), and Dubai Municipality typically average between <strong>3 to 7 working days</strong>, provided technical dossiers, conformity assessments, and lab reports meet established standards. For expedited priority streams, Trustnex Business Solutions coordinates direct fast-track liaisons across the relevant sovereign testing bodies.',
+  },
+  {
+    q: 'What are the current UAE Corporate Tax compliance deadlines?',
+    a: 'Under Federal Decree-Law No. 47 of 2022, taxable persons must file their Corporate Tax return and settle outstanding liabilities within <strong>9 months following the close of their financial tax period</strong>. Mandatory Federal Tax Authority (FTA) corporate tax registration deadlines apply based on entity trade license issuance months throughout 2024–2025. Trustnex’s tax advisory panel conducts comprehensive nexus assessments to prevent non-compliance penalties.',
+  },
+  {
+    q: 'Can Trustnex handle both Mainland and all UAE Free Zones?',
+    a: 'Yes. Trustnex operates seamlessly across Dubai Department of Economy and Tourism (DET / Mainland), financial hubs including DIFC and ADGM, as well as specialized commercial centers such as DMCC, JAFZA, DAFZ, RAKEZ, and IFZA. We orchestrate dual-license models, branch extensions, and jurisdictional conversions tailored to operational scope and capital repatriation preferences.',
+  },
+];
+---
+<Base
+  title="Contact Us"
+  description="Contact Trustnex Business Solutions in Oud Metha, Dubai. Request a confidential strategic consultation on company formation, approvals, tax, audit, legal and corporate support — response within 2 business hours."
+>
+  <PageHero
+    tone="white"
+    badge="Sovereign Advisory • Dubai Headquarters"
+    badgeIcon="shield"
+    lead="Connect with our Trustnex business solutions advisory team in Dubai for discreet, authoritative consultation on your UAE business operations."
+  >
+    <Fragment slot="title">Get in Touch with Our Experts</Fragment>
+    <div slot="aside" class="guarantee">
+      <span class="guarantee__icon"><Icon name="bolt" /></span>
+      <div>
+        <span class="guarantee__label">Response Guarantee</span>
+        <strong>≤ 2 Business Hours</strong>
+      </div>
+    </div>
+  </PageHero>
+
+  <section class="section contact bg-low">
+    <div class="container contact__grid">
+      <div class="contact__side">
+        <div class="dossier card reveal">
+          <span class="eyebrow">Headquarters Dossier</span>
+          <h2 class="h3 dossier__title">Corporate Secretariat</h2>
+          <p class="dossier__intro">Direct liaison channel for Trustnex Business Solutions, sovereign structuring, regulatory filings, and institutional advisory.</p>
+
+          <ul class="info-list">
+            <li>
+              <span class="info-list__icon"><Icon name="location_on" /></span>
+              <div>
+                <span class="info-list__label">Official Location</span>
+                <strong>Sultan Business Center</strong>
+                <span>Suite 408, Oud Metha, P.O. Box 48212, Dubai, UAE</span>
+              </div>
+            </li>
+            <li>
+              <span class="info-list__icon"><Icon name="headset_mic" /></span>
+              <div>
+                <span class="info-list__label">Direct Advisory Lines</span>
+                <strong><a href={site.phoneHref}>{site.phone}</a> <span class="sep">/</span> <a href={`tel:${site.mobile.replaceAll(' ', '')}`}>{site.mobile}</a></strong>
+                <span>Dedicated Partner Switchboard</span>
+              </div>
+            </li>
+            <li>
+              <span class="info-list__icon"><Icon name="alternate_email" /></span>
+              <div>
+                <span class="info-list__label">Encrypted Inquiries</span>
+                <strong><a href={`mailto:${site.email}`}>{site.email}</a></strong>
+                <a href={url('/')} class="gold-link">{site.website}</a>
+              </div>
+            </li>
+            <li>
+              <span class="info-list__icon"><Icon name="schedule" /></span>
+              <div>
+                <span class="info-list__label">Operating Protocol (GST)</span>
+                <span class="hours"><b>Monday – Friday:</b> 8:30 AM – 6:00 PM</span>
+                <span class="hours"><b>Saturday:</b> By Prior Executive Appointment</span>
+                <span class="hours"><b>Sunday:</b> Sovereign Chamber Closed</span>
+              </div>
+            </li>
+          </ul>
+
+          <a href={site.whatsappHref} class="btn btn--block btn--caps" target="_blank" rel="noopener"><Icon name="chat" /> Direct WhatsApp Concierge</a>
+        </div>
+
+        <div class="transit card reveal">
+          <div class="transit__head">
+            <div>
+              <span class="eyebrow">Geographic Transit</span>
+              <h2 class="transit__title">Oud Metha Command Hub</h2>
+            </div>
+            <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.mapQuery)}`} target="_blank" rel="noopener" class="transit__open" aria-label="Open location in Google Maps"><Icon name="explore" /></a>
+          </div>
+          <div class="map">
+            <iframe src={mapSrc} title="Map showing Sultan Business Center, Oud Metha, Dubai" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="map__caption">
+              <strong>Sultan Business Center, Oud Metha</strong>
+              <span>Prime central corporate corridor, Dubai</span>
+            </div>
+          </div>
+          <ul class="transit__times">
+            <li><strong>2 Min</strong><span>Metro Station</span></li>
+            <li><strong>5 Min</strong><span>Healthcare City</span></li>
+            <li><strong>10 Min</strong><span>Downtown Dubai</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="form intake card reveal" id="consultation" data-lead-form data-subject="Strategic Consultation Request — website">
+        <div class="intake__head">
+          <span class="eyebrow">Confidential Intake</span>
+          <span class="iso"><Icon name="lock" />ISO-27001 Protocol</span>
+        </div>
+        <div class="intake__intro">
+          <h2 class="h3">Request a Strategic Consultation</h2>
+          <p class="muted">Furnish your enterprise requirements below. An assigned Trustnex Business Solutions specialist will formulate a preliminary briefing dossier.</p>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="c-name">Full Name <span class="req">*</span></label>
+            <div class="input-wrap"><Icon name="person" /><input id="c-name" name="name" required autocomplete="name" placeholder="H.E. Tariq Al-Mansoor" /></div>
+          </div>
+          <div class="field">
+            <label for="c-email">Corporate Email Address <span class="req">*</span></label>
+            <div class="input-wrap"><Icon name="mail" /><input id="c-email" name="email" type="email" required autocomplete="email" placeholder="name@corporation.com" /></div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="c-phone">Phone / WhatsApp <span class="req">*</span></label>
+            <div class="phone-group">
+              <select name="country_code" aria-label="Country code" data-label="Country code">
+                <option value="+971">UAE (+971)</option>
+                <option value="+966">KSA (+966)</option>
+                <option value="+974">Qatar (+974)</option>
+                <option value="+973">Bahrain (+973)</option>
+                <option value="+965">Kuwait (+965)</option>
+                <option value="+968">Oman (+968)</option>
+                <option value="+44">UK (+44)</option>
+                <option value="+1">US (+1)</option>
+                <option value="+91">India (+91)</option>
+                <option value="other">Other</option>
+              </select>
+              <input id="c-phone" name="phone" type="tel" required autocomplete="tel-national" placeholder="50 123 4567" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="c-service">Service Category <span class="req">*</span></label>
+            <select id="c-service" name="service" required>
+              <option value="" disabled selected>Select Specialized Advisory Category</option>
+              {divisions.map((d) => <option>{d.serviceTitle}</option>)}
+              <option>Company Formation (Mainland / Free Zone)</option>
+              <option>Other / Not sure yet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="c-company">Company / Enterprise Name</label>
+            <input id="c-company" name="company" autocomplete="organization" placeholder="Apex Global Holdings" />
+          </div>
+          <div class="field">
+            <label for="c-status">Current Jurisdictional Status</label>
+            <select id="c-status" name="jurisdiction">
+              <option>UAE Mainland Entity (DED)</option>
+              <option>UAE Free Zone Entity</option>
+              <option>DIFC / ADGM Entity</option>
+              <option>Foreign Entity (Outside UAE)</option>
+              <option>Not Yet Incorporated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="c-scope">Project Scope &amp; Advisory Details <span class="hint">Discreet &amp; Protected</span></label>
+          <textarea id="c-scope" name="message" rows="5" placeholder="Briefly articulate your strategic objectives, license requirements, certification scopes, or cross-border tax considerations..."></textarea>
+        </div>
+
+        <label class="check">
+          <input type="checkbox" name="nda_required" value="Yes" data-label="Mutual NDA required" />
+          <span><strong>Mutual NDA Prerequisite:</strong> I require Non-Disclosure Agreement (NDA) execution prior to sharing proprietary documents and confidential corporate schematics.</span>
+        </label>
+
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true" />
+
+        <button type="submit" class="btn btn--block btn--caps btn--lg intake__submit">Submit Consultation Request <Icon name="arrow_forward" class="icon--arrow" /></button>
+        <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+
+        <ul class="trust-row intake__trust">
+          <li><Icon name="verified_user" filled />Strict Confidentiality Assured</li>
+          <li><Icon name="schedule" />Response ≤ 2 Hours</li>
+          <li><Icon name="military_tech" />Direct Partner Review</li>
+        </ul>
+      </form>
+    </div>
+  </section>
+
+  <section class="section bg-surface faq">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Advisory Briefing</span>
+        <h2 class="h2">Frequently Asked Questions</h2>
+        <p class="muted">Essential clarifications on regulatory timetables, UAE Corporate Tax alignments, and Trustnex multi-jurisdictional administration.</p>
+      </div>
+
+      <ol class="faq__list">
+        {faqs.map((f, i) => (
+          <li class="faq__item card reveal">
+            <span class="faq__num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{f.q}</h3>
+              <p set:html={f.a} />
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="urgent bg-navy reveal">
+        <div>
+          <h3>Need immediate bespoke guidance?</h3>
+          <p>Our senior compliance partners are available for urgent regulatory interventions.</p>
+        </div>
+        <a href={site.phoneHref} class="btn btn--gold btn--sm"><Icon name="call" /> {site.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .guarantee { display: flex; gap: 16px; align-items: center; padding: 16px 24px; background: var(--surface); border-radius: 4px; }
+  .guarantee__icon { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px; background: var(--gold-tint); color: var(--gold); }
+  .guarantee > div { display: grid; }
+  .guarantee__label { font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .guarantee strong { font-size: 1.0625rem; font-weight: 600; }
+
+  .contact { padding-top: 40px; }
+  .contact__grid { display: grid; grid-template-columns: minmax(0, 470px) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .contact__side { display: grid; gap: 24px; }
+
+  .dossier { padding: 40px; border-radius: 4px; display: grid; gap: 12px; }
+  .dossier__title { font-weight: 400; font-size: 1.5rem; }
+  .dossier__intro { font-size: 0.875rem; color: var(--ink-2); }
+  .info-list { display: grid; gap: 16px; margin-block: 16px 12px; }
+  .info-list li { display: flex; gap: 16px; padding: 16px; background: var(--surface-low); border-radius: 4px; }
+  .info-list__icon { width: 40px; height: 40px; flex-shrink: 0; display: grid; place-items: center; background: var(--navy); color: var(--gold-light); border-radius: 4px; }
+  .info-list__icon .icon { font-size: 20px; }
+  .info-list li > div { display: grid; gap: 2px; font-size: 0.875rem; color: var(--ink-2); min-width: 0; }
+  .info-list__label { font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+  .info-list strong { font-size: 1rem; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+  .info-list strong a:hover { color: var(--gold); }
+  .info-list .sep { color: var(--ink-3); font-weight: 400; margin-inline: 4px; }
+  .gold-link { color: var(--gold); }
+  .hours b { color: var(--ink); font-weight: 600; }
+
+  .transit { padding: 24px; border-radius: 4px; display: grid; gap: 16px; }
+  .transit__head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .transit__title { font-size: 1.125rem; font-weight: 600; margin-top: 4px; }
+  .transit__open { color: var(--gold); width: 32px; height: 32px; display: grid; place-items: center; }
+  .transit__open .icon { font-size: 26px; }
+  .map { position: relative; border-radius: 4px; overflow: hidden; height: 224px; background: var(--surface); }
+  .map iframe { width: 100%; height: 100%; border: 0; filter: saturate(.9); }
+  .map__caption {
+    position: absolute; inset: auto 0 0; padding: 40px 16px 12px; pointer-events: none;
+    display: grid; background: linear-gradient(0deg, rgba(14,28,47,.88), transparent);
+    color: #fff; font-size: 0.8125rem;
+  }
+  .map__caption strong { font-size: 0.9375rem; font-weight: 600; }
+  .map__caption span { color: var(--ink-on-dark-2); }
+  .transit__times { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .transit__times li { display: grid; text-align: center; padding: 8px 4px; background: var(--surface-low); font-size: 0.8125rem; color: var(--ink-2); }
+  .transit__times strong { font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+
+  .intake { padding: 64px; border-radius: 4px; box-shadow: var(--shadow); gap: 24px; }
+  .intake__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .iso { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; background: var(--navy); color: var(--gold-light); font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; border-radius: 2px; }
+  .iso .icon { font-size: 14px; }
+  .intake__intro { display: grid; gap: 8px; margin-top: -8px; }
+  .intake__intro .h3 { font-size: clamp(1.625rem, 2.4vw, 2rem); }
+  .intake__intro .muted { font-size: 1rem; }
+  .intake__submit { margin-top: 4px; letter-spacing: .06em; }
+  .intake__trust { justify-content: space-between; gap: 12px 20px; font-size: 0.8125rem; }
+  @media (max-width: 1024px) { .contact__grid { grid-template-columns: 1fr; } .contact__side { order: 2; } .intake { padding: 40px 32px; } }
+  @media (max-width: 560px) { .intake, .dossier { padding: 28px 20px; } }
+
+  .faq__list { display: grid; gap: 16px; max-width: 928px; margin-inline: auto; }
+  .faq__item { display: flex; gap: 16px; padding: 24px; border-radius: 4px; }
+  .faq__num { flex-shrink: 0; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--gold-tint); color: var(--gold); font-size: 0.875rem; font-weight: 600; }
+  .faq__item h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
+  .faq__item p { margin-top: 8px; color: var(--ink-2); line-height: 1.65; }
+  .faq__item p :global(strong) { color: var(--ink); }
+  .urgent {
+    max-width: 928px; margin: 40px auto 0; padding: 28px 24px; border-radius: 4px; box-shadow: var(--shadow);
+    display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+  }
+  .urgent h3 { font-size: 1.125rem; font-weight: 600; color: var(--gold-light); }
+  .urgent p { font-size: 0.875rem; color: var(--ink-on-dark-2); margin-top: 2px; }
+</style>

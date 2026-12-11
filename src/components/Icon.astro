@@ -1,0 +1,12 @@
+---
+/**
+ * Material Symbols Outlined icon (ligature based).
+ * Every name used must also be listed in src/data/icons.ts so the
+ * subsetted icon font includes it — `npm run check:icons` verifies this.
+ * Extra attributes (including the parent's scoped-style attribute) are passed through,
+ * so parent components can style icons with normal scoped selectors.
+ */
+interface Props { name: string; class?: string; filled?: boolean; label?: string; [key: string]: unknown }
+const { name, class: cls = '', filled = false, label, ...rest } = Astro.props;
+---
+<span {...rest} class:list={['icon', cls, { filled }]} aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label}>{name}</span>

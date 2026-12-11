@@ -1,0 +1,59 @@
+---
+import { url } from '../lib/url';
+import Icon from './Icon.astro';
+
+interface Props {
+  breadcrumb?: string;
+  badge: string;
+  badgeIcon?: string;
+  lead: string;
+  tone?: 'low' | 'white' | 'navy';
+}
+const { breadcrumb, badge, badgeIcon = 'shield', lead, tone = 'low' } = Astro.props;
+---
+<section class:list={['page-hero', `page-hero--${tone}`, { 'bg-navy': tone === 'navy' }]}>
+  <div class="container page-hero__inner">
+    <div class="page-hero__copy">
+      {breadcrumb && (
+        <nav aria-label="Breadcrumb" class="breadcrumb">
+          <ol><li><a href={url('/')}>Home</a></li><li aria-current="page">{breadcrumb}</li></ol>
+        </nav>
+      )}
+      <span class:list={['pill', 'pill--square', { 'pill--dark': tone === 'navy' }]}><Icon name={badgeIcon} />{badge}</span>
+      <h1 class="h1 page-hero__title"><slot name="title" /></h1>
+      <p class="lead">{lead}</p>
+    </div>
+    {Astro.slots.has('aside') && <div class="page-hero__aside"><slot name="aside" /></div>}
+  </div>
+</section>
+
+<style>
+  .page-hero { padding-block: 40px 48px; }
+  .page-hero--low { background: var(--surface-low); }
+  .page-hero--white { background: var(--white); padding-block: 64px; }
+  .page-hero--navy {
+    padding-block: 72px;
+    background:
+      radial-gradient(ellipse at 85% 30%, rgba(255,255,255,.05) 0%, transparent 55%),
+      var(--navy);
+  }
+  .page-hero__inner { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+  .page-hero__copy { display: grid; gap: 16px; justify-items: start; max-width: 800px; }
+  .page-hero__title { font-size: clamp(2.25rem, 4.2vw, 3rem); }
+  .page-hero__title :global(em) { color: var(--gold); }
+  .page-hero--navy .page-hero__title :global(em) { color: var(--gold-light); }
+  .page-hero .lead { max-width: 680px; }
+  .page-hero__aside { flex-shrink: 0; }
+
+  .breadcrumb ol { display: flex; gap: 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  .breadcrumb li { color: var(--ink-2); }
+  .breadcrumb li + li::before { content: '/'; margin-right: 8px; color: var(--ink-3); font-weight: 400; }
+  .breadcrumb li[aria-current] { color: var(--gold); }
+  .breadcrumb a:hover { color: var(--ink); }
+
+  .pill--dark { background: transparent; color: var(--gold-light); padding-inline: 10px; }
+
+  @media (max-width: 900px) {
+    .page-hero__inner { flex-direction: column; align-items: stretch; }
+  }
+</style>

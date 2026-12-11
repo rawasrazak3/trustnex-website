@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+<div class="topbar" role="region" aria-label="Contact details">
+  <div class="container topbar__inner">
+    <ul class="topbar__contact">
+      <li><a href={site.phoneHref}><Icon name="call" />{site.phone}</a></li>
+      <li><a href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a></li>
+      <li class="topbar__addr"><Icon name="location_on" />{site.addressShort}</li>
+    </ul>
+    <div class="topbar__meta">
+      <span class="topbar__lang"><Icon name="language" />EN</span>
+      <span class="topbar__juris"><Icon name="verified" />{site.jurisdictions}</span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .topbar { background: var(--navy); color: #d6dae1; font-size: 0.8125rem; }
+  .topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 40px; }
+  .topbar__contact, .topbar__meta { display: flex; align-items: center; gap: 0; }
+  .topbar__contact li { display: flex; align-items: center; }
+  .topbar__contact li + li::before { content: ''; width: 1px; height: 14px; background: rgba(255,255,255,.2); margin-inline: 24px; }
+  .topbar a, .topbar__addr, .topbar__lang, .topbar__juris { display: inline-flex; align-items: center; gap: 6px; }
+  .topbar a:hover { color: #fff; }
+  .topbar .icon { font-size: 15px; color: var(--gold-light); }
+  .topbar__addr { color: var(--ink-on-dark-2); }
+  .topbar__meta { gap: 56px; }
+  .topbar__juris { color: var(--gold-light); font-weight: 700; letter-spacing: 0.08em; font-size: 0.75rem; }
+  @media (max-width: 1080px) { .topbar__contact .topbar__addr, .topbar__contact li:nth-child(3)::before { display: none; } .topbar__meta { gap: 24px; } }
+  .topbar a { white-space: nowrap; }
+  @media (max-width: 720px) {
+    .topbar__meta, .topbar__contact .topbar__addr { display: none; }
+    .topbar__contact { width: 100%; justify-content: space-between; }
+    .topbar__contact li + li::before { display: none; }
+  }
+  @media (max-width: 360px) { .topbar__contact li:nth-child(2) { display: none; } }
+</style>

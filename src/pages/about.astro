@@ -1,0 +1,355 @@
+---
+import { url } from '../lib/url';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+
+import aboutBoardroom from '../assets/images/about-boardroom.jpg';
+import team1 from '../assets/images/team-1.jpg';
+import team2 from '../assets/images/team-2.jpg';
+import team3 from '../assets/images/team-3.jpg';
+
+const strengths = [
+  { icon: 'account_balance', title: 'Direct Ministerial Liaison', text: 'Unmediated communication channels with the Ministry of Economy, DED, and ICP authorities.' },
+  { icon: 'lock', title: 'Discretionary Privacy', text: 'Military-grade institutional non-disclosure governance protecting family offices and executive principals.' },
+  { icon: 'public', title: 'Cross-Border Structuring', text: 'Bespoke cross-jurisdictional holding regimes, SPVs, and asset ring-fencing architectures.' },
+  { icon: 'task_alt', title: 'End-to-End Execution', text: 'Single-point accountability from board resolution drafts to corporate treasury activation.' },
+];
+
+const stats = [
+  { value: '12', suffix: '+', icon: 'history_edu', title: 'Years Advisory Mastery', text: 'Continuous leadership steering corporate migrations into UAE markets.' },
+  { value: '98', suffix: '%', icon: 'handshake', title: 'First-Pass Approvals', text: 'Direct ministerial compliance ensuring rapid license issuance.' },
+  { value: '40', suffix: '+', icon: 'travel_explore', title: 'Jurisdictions Served', text: 'Global coverage spanning Europe, Asia-Pacific, UK, and Americas.' },
+  { value: '2.5B', suffix: '+', icon: 'account_balance_wallet', title: 'AED Managed Flow', text: 'Cumulative capital and commercial assets structured since 2012.' },
+];
+
+const tenets = [
+  { icon: 'key', title: 'Absolute Discretion & Confidentiality', text: 'We uphold strict institutional privacy standards. Proprietary corporate intelligence, UBO records, and private family assets are guarded under multi-tiered legal safeguards.', foot: 'Zero-Data Exposure Mandate' },
+  { icon: 'balance', title: 'Regulatory Precision', text: 'Zero-tolerance for compliance errors. Thorough alignment across UAE Federal Tax Authority rules, Corporate Tax mandates, ESR, and AML/CFT statutory reporting.', foot: '100% Statutory Alignment' },
+  { icon: 'design_services', title: 'Client-Centric Innovation', text: 'We reject cookie-cutter setups. Every entity is designed bespoke for agile corporate scaling, venture capital eligibility, and global dividend optimization.', foot: 'Custom Architectural Models' },
+  { icon: 'speed', title: 'Velocity & Certainty', text: 'Eliminating bureaucratic bottlenecks through proactive governmental coordination and priority fast-track protocols across all UAE jurisdictions.', foot: 'Expedited Ministry Pipelines' },
+];
+
+const team = [
+  { img: team1, badge: 'Legal Counsel • LL.M.', name: 'Tariq Al-Mansoor', role: 'Senior Partner & Head of Legal Structuring', bio: '18+ years navigating UAE Commercial Companies Law, DIFC & ADGM Common Law courts, cross-border mergers, and institutional shareholder agreements.', tags: ['DIFC Academy', 'ADGM Registered'] },
+  { img: team2, badge: 'FTA Certified Tax Agent', name: 'Elena Rostova, CTA', role: 'Director of Corporate Tax & Regulatory Audit', bio: 'Specialist in UAE Federal Decree-Law on Corporate Taxation, Pillar Two readiness, OECD transfer pricing models, and VAT audit defense.', tags: ['FTA Reg. #49210', 'PwC Alum'] },
+  { img: team3, badge: 'Ministry Protocol Specialist', name: 'Sultan Al-Hammadi', role: 'Director of Sovereign Government Relations', bio: 'Leads liaison with the Ministry of Economy, Dubai Economy & Tourism (DET), ICP Immigration, and Executive Council clearances for complex licenses.', tags: ['DED FastTrack', 'MOHRE Certified'] },
+];
+
+const coverage = [
+  { label: 'Commercial Register', title: 'Dubai Department of Economy & Tourism', detail: 'Trade License: CN-8492041-DXB' },
+  { label: 'Federal Compliance', title: 'Ministry of Economy AML/CFT Registry', detail: 'DNFBPs Reg. Identifier #994821' },
+  { label: 'Common Law Reach', title: 'DIFC & ADGM Corporate Service Provider', detail: 'Authorised Corporate Agent' },
+];
+---
+<Base
+  title="About Us"
+  description="About Trustnex Business Solutions — a Dubai-headquartered corporate advisory firm with direct ministerial liaison, cross-border structuring expertise and certified tax, legal and government-relations practitioners."
+>
+  <PageHero
+    breadcrumb="About Us"
+    badge="Institutional Sovereign Advisory"
+    badgeIcon="local_police"
+    lead="The trusted authority in corporate structuring, regulatory compliance, and cross-border business acceleration in Dubai and across the United Arab Emirates."
+  >
+    <Fragment slot="title">Strategic Excellence,<br /><em>Uncompromising Integrity.</em></Fragment>
+    <div slot="aside" class="auth-card card">
+      <span class="icon-tile icon-tile--navy"><Icon name="verified_user" /></span>
+      <div>
+        <span class="eyebrow">Licensed Authority</span>
+        <strong>Ministry &amp; Free Zone Authorized</strong>
+        <span class="muted">DED • ADGM • DIFC Direct Portal</span>
+      </div>
+    </div>
+  </PageHero>
+
+  <!-- ============ STORY ============ -->
+  <section class="section">
+    <div class="container story">
+      <div class="story__copy reveal">
+        <span class="eyebrow">Architects of Commercial Permanence</span>
+        <h2 class="h3 story__title">Bridging Sovereign UAE Regulations with Global Enterprise Ambition</h2>
+        <p>Headquartered at the pulse of Dubai’s sovereign commercial corridor, Trustnex Business Solutions serves as the high-conviction strategic conduit for multilateral corporations, private sovereign wealth, and ambitious multinational conglomerates looking to entrench sustainable operations within the GCC region.</p>
+        <p>Navigating federal statutory requirements, anti-money laundering (AML) directives, and multi-tier economic substance governance demands more than standard transactional filing. At Trustnex, we operate with high-stakes sovereign discretion and deep ministerial relationships across all major UAE federal departments, economic chambers, and designated financial free zones.</p>
+        <div class="grid grid-2 strengths">
+          {strengths.map((s) => (
+            <div class="strength">
+              <Icon name={s.icon} />
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <figure class="story__media reveal">
+        <div class="story__img">
+          <Image src={aboutBoardroom} alt="Trustnex partners in a strategy session in a Dubai boardroom at sunset" widths={[480, 720, 940]} sizes="(max-width: 960px) 100vw, 470px" />
+          <figcaption>Global Headquarters • Dubai Operations</figcaption>
+        </div>
+        <div class="certified card">
+          <span class="certified__icon"><Icon name="military_tech" /></span>
+          <div>
+            <strong>Certified Practice</strong>
+            <span>Excellence in UAE Corporate Law &amp; Regulatory Affairs</span>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <div class="container">
+      <ul class="grid grid-4 stats">
+        {stats.map((s) => (
+          <li class="stat card reveal">
+            <div class="stat__top">
+              <span class="stat__value">{s.value}<span>{s.suffix}</span></span>
+              <Icon name={s.icon} />
+            </div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ VISION / MISSION ============ -->
+  <section class="section bg-low">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Strategic Pillars</span>
+        <h2 class="h2">Our Guiding Mandate &amp; Corporate Creed</h2>
+        <p class="muted">Crafted to withstand regulatory transitions and uphold absolute clarity in every client engagement.</p>
+      </div>
+      <div class="grid grid-2 creed">
+        <article class="creed__card card reveal">
+          <div class="creed__head">
+            <span class="eyebrow"><Icon name="visibility" /> Our Vision</span>
+            <Icon name="format_quote" filled class="creed__quote" />
+          </div>
+          <blockquote>“To position Trustnex Business Solutions as the premier authority in Dubai and UAE business solutions—delivering integrated, high-impact corporate solutions with precision and discretion.”</blockquote>
+          <div class="creed__foot"><span><Icon name="star" /> Long-Term Industry Leadership</span><span>Pillar I</span></div>
+        </article>
+        <article class="creed__card creed__card--dark reveal">
+          <div class="creed__head">
+            <span class="eyebrow"><Icon name="rocket_launch" /> Our Mission</span>
+          </div>
+          <blockquote>“To deliver seamless, end-to-end business solutions that empower enterprises to launch, operate, and scale with confidence in Dubai, across the UAE, and globally.”</blockquote>
+          <div class="creed__foot"><span><Icon name="verified" /> Operational Certainty &amp; Velocity</span><span>Pillar II</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VALUES ============ -->
+  <section class="section">
+    <div class="container">
+      <div class="values-head reveal">
+        <div class="section-head">
+          <span class="eyebrow">Ethical Foundation</span>
+          <h2 class="h2">Trustnex Core Values &amp; Governing Principles</h2>
+          <p class="muted">Four non-negotiable operational tenets underpinning every sovereign filing, structural contract, and fiduciary recommendation delivered by Trustnex Business Solutions.</p>
+        </div>
+        <span class="compliance-note"><span class="dot"></span>ISO 27001 &amp; UAE Data Law Compliant</span>
+      </div>
+      <div class="grid grid-4">
+        {tenets.map((t, i) => (
+          <article class="tenet card reveal">
+            <span class="icon-tile icon-tile--sm"><Icon name={t.icon} /></span>
+            <p class="tenet__num">Tenet {String(i + 1).padStart(2, '0')}</p>
+            <h3>{t.title}</h3>
+            <p class="tenet__text">{t.text}</p>
+            <p class="tenet__foot">{t.foot}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TEAM ============ -->
+  <section class="section bg-low">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Our Executive Bench</span>
+        <h2 class="h2">Trustnex Sovereign Practitioners</h2>
+        <p class="muted">Trustnex Business Solutions combines former ministry legal counsel, FTA certified tax advisors, and senior corporate formation strategists under one unified roof.</p>
+      </div>
+
+      <div class="grid grid-3">
+        {team.map((m) => (
+          <article class="member card reveal">
+            <div class="member__photo">
+              <Image src={m.img} alt={`Portrait of ${m.name}`} widths={[400, 756]} sizes="(max-width: 640px) 100vw, 380px" />
+              <span class="member__badge">{m.badge}</span>
+            </div>
+            <div class="member__body">
+              <h3>{m.name}</h3>
+              <p class="member__role">{m.role}</p>
+              <p class="member__bio">{m.bio}</p>
+              <ul class="chips">{m.tags.map((t) => <li class="chip member__tag">{t}</li>)}</ul>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="coverage card reveal">
+        <div class="coverage__head">
+          <div>
+            <h3>Accreditation &amp; Regulatory Coverage Matrix</h3>
+            <p class="muted">Current institutional licenses active under Trustnex Business Solutions</p>
+          </div>
+          <span class="compliance-note"><span class="dot"></span>All Registrations Current (2025)</span>
+        </div>
+        <ul class="grid grid-3 coverage__grid">
+          {coverage.map((c) => (
+            <li>
+              <span class="eyebrow">{c.label}</span>
+              <strong>{c.title}</strong>
+              <span>{c.detail}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="about-cta bg-navy reveal">
+        <div class="about-cta__copy">
+          <span class="eyebrow"><Icon name="lock" /> Confidential Partner Consultation</span>
+          <h2 class="h1">Ready to Anchor Your Enterprise in Dubai with Total Regulatory Certainty?</h2>
+          <p class="lead">Schedule a private, non-disclosure advisory session directly with Trustnex Senior Managing Partners to review your group holding structure or UAE market entry strategy.</p>
+          <ul class="trust-row about-cta__trust">
+            <li><Icon name="check_circle" />Complete NDA Execution</li>
+            <li><Icon name="check_circle" />Zero Obligation Assessment</li>
+            <li><Icon name="check_circle" />Response within 4 Business Hours</li>
+          </ul>
+        </div>
+        <div class="about-cta__actions">
+          <a href={url('/contact#consultation')} class="btn btn--gold btn--caps">Consult Managing Partners <Icon name="arrow_forward" class="icon--arrow" /></a>
+          <a href={site.phoneHref} class="btn btn--ghost-dark"><Icon name="call" /> {site.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .auth-card { display: flex; gap: 16px; align-items: center; padding: 20px 24px; border-radius: 4px; box-shadow: var(--shadow-sm); }
+  .auth-card > div { display: grid; gap: 2px; }
+  .auth-card .eyebrow { font-size: 0.6875rem; }
+  .auth-card strong { font-size: 1.0625rem; font-weight: 600; }
+  .auth-card .muted { font-size: 0.8125rem; }
+
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 470px); gap: 40px; align-items: start; }
+  .story__copy { display: grid; gap: 20px; }
+  .story__title { font-size: clamp(1.75rem, 2.6vw, 2rem); font-weight: 500; margin-bottom: 12px; }
+  .story__copy > p { color: var(--ink-2); line-height: 1.7; }
+  .strengths { gap: 16px; margin-top: 12px; }
+  .strength { display: flex; gap: 12px; padding: 20px 16px; border-radius: 4px; background: var(--surface-low); }
+  .strength > .icon { color: var(--gold); font-size: 22px; margin-top: 1px; }
+  .strength h3 { font-size: 1.0625rem; font-weight: 600; }
+  .strength p { margin-top: 4px; font-size: 0.875rem; line-height: 1.55; color: var(--ink-2); }
+
+  .story__media { position: relative; padding-bottom: 32px; }
+  .story__img { position: relative; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .story__img img { width: 100%; aspect-ratio: 470 / 560; object-fit: cover; }
+  .story__img figcaption {
+    position: absolute; inset: auto 0 0; padding: 64px 24px 24px; text-align: right;
+    font-family: var(--font-serif); font-size: 1.25rem; color: #fff;
+    background: linear-gradient(0deg, rgba(14,28,47,.9), transparent);
+  }
+  .certified {
+    position: absolute; left: -24px; bottom: 0; display: flex; gap: 14px; align-items: center;
+    padding: 16px 20px; max-width: 300px; border-radius: 4px; box-shadow: var(--shadow);
+  }
+  .certified__icon { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-tint); color: var(--gold); flex-shrink: 0; }
+  .certified div { display: grid; }
+  .certified strong { font-size: 0.875rem; font-weight: 600; }
+  .certified__icon .icon { font-size: 22px; }
+  .certified div > span { font-size: 0.8125rem; color: var(--ink-2); line-height: 1.5; }
+  @media (max-width: 960px) {
+    .story { grid-template-columns: 1fr; }
+    .story__media { max-width: 560px; }
+    .certified { left: 16px; }
+  }
+
+  .stats { margin-top: 80px; }
+  .stat { padding: 28px 24px; border-radius: 4px; display: grid; gap: 8px; align-content: start; }
+  .stat__top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .stat__value { font-family: var(--font-serif); font-size: 2.5rem; font-weight: 600; line-height: 1.1; }
+  .stat__value span { color: var(--gold); font-weight: 400; }
+  .stat__top .icon { color: var(--gold-light); font-size: 24px; }
+  .stat h3 { font-size: 1.0625rem; font-weight: 600; margin-top: 8px; }
+  .stat p { font-size: 0.875rem; color: var(--ink-2); line-height: 1.55; }
+
+  .creed { gap: 40px; }
+  .creed__card { position: relative; padding: 48px 40px 40px; border-radius: 4px; display: grid; gap: 28px; overflow: hidden; box-shadow: var(--shadow); }
+  .creed__card::before { content: ''; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, transparent, var(--gold) 30%, var(--gold-light) 70%, transparent); }
+  .creed__card--dark { background: var(--navy); color: #fff; }
+  .creed__card--dark::before { background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold)); }
+  .creed__head { display: flex; justify-content: space-between; align-items: center; }
+  .creed__head .eyebrow .icon { font-size: 22px; }
+  .creed__quote { color: #d4d6db; font-size: 28px; }
+  .creed blockquote { font-family: var(--font-serif); font-size: clamp(1.125rem, 1.7vw, 1.375rem); line-height: 1.6; }
+  .creed__card--dark .eyebrow { color: var(--gold-light); }
+  .creed__card--dark blockquote { color: var(--gold-light); }
+  .creed__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-size: 0.875rem; color: var(--ink-2); }
+  .creed__foot > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+  .creed__foot .icon { color: var(--gold); font-size: 18px; }
+  .creed__foot > span:last-child { font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  .creed__card--dark .creed__foot { color: var(--ink-on-dark-2); }
+  .creed__card--dark .creed__foot .icon, .creed__card--dark .creed__foot > span:last-child { color: var(--gold-light); }
+  @media (max-width: 640px) { .creed__card { padding: 40px 24px 28px; } }
+
+  .values-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; margin-bottom: 48px; }
+  .values-head .section-head { margin-bottom: 0; }
+  .compliance-note { display: inline-flex; align-items: center; gap: 8px; font-size: 0.75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+  .compliance-note .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .tenet { padding: 24px; border-radius: 4px; display: flex; flex-direction: column; gap: 10px; }
+  .tenet .icon-tile { margin-bottom: 16px; color: var(--navy); }
+  .tenet__num { font-size: 0.75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+  .tenet h3 { font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
+  .tenet__text { color: var(--ink-2); line-height: 1.65; margin-top: 6px; }
+  .tenet__foot { margin-top: auto; padding-top: 24px; font-size: 0.75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+
+  .member { border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; }
+  .member__photo { position: relative; }
+  .member__photo img { width: 100%; aspect-ratio: 378 / 256; object-fit: cover; object-position: top; }
+  .member__badge {
+    position: absolute; left: 12px; bottom: 12px; padding: 4px 12px; border-radius: 2px;
+    background: var(--navy); color: var(--gold-light); font-size: 0.75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .member__body { padding: 28px 24px; display: grid; gap: 4px; }
+  .member h3 { font-size: 1.25rem; font-weight: 500; }
+  .member__role { color: var(--gold); font-size: 0.875rem; font-weight: 500; }
+  .member__bio { margin-top: 12px; font-size: 0.875rem; color: var(--ink-2); line-height: 1.6; }
+  .member .chips { margin-top: 16px; }
+  .member__tag { font-size: 0.6875rem; font-weight: 600; letter-spacing: .08em; }
+
+  .coverage { margin-top: 40px; padding: 28px 24px; border-radius: 4px; }
+  .coverage__head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-bottom: 16px; border-bottom: 1px solid var(--surface); }
+  .coverage__head h3 { font-size: 1.125rem; font-weight: 600; }
+  .coverage__head p { font-size: 0.875rem; }
+  .coverage__head .compliance-note { color: var(--gold); }
+  .coverage__grid { margin-top: 16px; gap: 16px; }
+  .coverage__grid li { display: grid; gap: 2px; padding: 12px; background: var(--surface-low); border-radius: 2px; font-size: 0.875rem; color: var(--ink-2); }
+  .coverage__grid .eyebrow { font-size: 0.6875rem; }
+  .coverage__grid strong { color: var(--ink); font-weight: 600; }
+
+  .about-cta {
+    margin-top: 40px; padding: 72px 64px; border-radius: 8px; box-shadow: var(--shadow-lg);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: start;
+    background: radial-gradient(ellipse at 100% 100%, #1d2633 0%, transparent 60%), var(--navy);
+  }
+  .about-cta__copy { display: grid; gap: 20px; max-width: 700px; }
+  .about-cta .h1 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  .about-cta__trust { margin-top: 8px; }
+  .about-cta__trust li { color: var(--gold-light); }
+  .about-cta__actions { display: grid; gap: 16px; justify-items: end; padding-top: 40px; }
+  @media (max-width: 900px) {
+    .about-cta { grid-template-columns: 1fr; padding: 48px 28px; }
+    .about-cta__actions { justify-items: start; padding-top: 0; }
+  }
+</style>

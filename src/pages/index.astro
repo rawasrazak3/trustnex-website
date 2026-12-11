@@ -1,0 +1,468 @@
+---
+import { url } from '../lib/url';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site, divisions } from '../data/site';
+
+import heroDark from '../assets/images/hero-boardroom-dark.jpg';
+import boardroom from '../assets/images/boardroom-dubai.jpg';
+import aboutBoardroom from '../assets/images/about-boardroom.jpg';
+import testimonialImg from '../assets/images/testimonial.jpg';
+
+const slides = [
+  {
+    image: heroDark,
+    overlay: 'soft',
+    title: 'Empowering Enterprises to Launch, Operate, and Scale in',
+    em: 'Dubai & Beyond',
+    lead: 'Comprehensive corporate structuring, DIFC & Mainland compliance, and strategic advisory. Trustnex Business Solutions bridges executive ambition with institutional certainty.',
+  },
+  {
+    image: boardroom,
+    overlay: 'strong',
+    title: 'Seamless Company Formation Across',
+    em: 'Mainland & Free Zones',
+    lead: 'From DED mainland licensing to DMCC, IFZA, DIFC and ADGM structures — Trustnex orchestrates approvals, visas, offices and tier-1 bank accounts under a single mandate.',
+  },
+  {
+    image: aboutBoardroom,
+    overlay: 'strong',
+    title: 'Tax, Audit & Ministry Approvals',
+    em: 'Without Compromise',
+    lead: 'FTA-aligned Corporate Tax and VAT filing, statutory audits, and product clearances delivered by certified advisors with direct ministerial liaison.',
+  },
+];
+
+const heroStats = [
+  { value: '100%', label: 'Regulatory Compliance', note: 'Zero clearance failure rate across UAE' },
+  { value: '500+', label: 'Enterprises Advised', note: 'By Trustnex Business Solutions' },
+  { value: 'DED • MOE', label: 'Sovereign Accreditations', note: 'Licensed corporate agent & auditor channel' },
+  { value: '24 / 7', label: 'Dedicated Advisory', note: 'Direct partner-level strategic counsel' },
+];
+
+const pillars = [
+  { icon: 'architecture', title: 'Strategic Precision', text: 'Calibrated structuring designed to insulate shareholder equity while ensuring rapid market deployment.' },
+  { icon: 'admin_panel_settings', title: 'Ministry Liaison', text: 'Direct sovereign integration across MOIAT, DHA, FTA, and federal ministries without intermediary drag.' },
+  { icon: 'lock', title: 'Executive Discretion', text: 'Private banking standards of institutional confidentiality for family offices and multinational boards.' },
+  { icon: 'corporate_fare', title: 'End-to-End Governance', text: 'Continuous corporate lifecycle stewardship from day-one licensing through audited annual returns.' },
+];
+
+const authorities = [
+  { icon: 'apartment', name: 'Dubai Economy & Tourism', note: 'DED Licensing Authority' },
+  { icon: 'account_balance', name: 'Ministry of Economy', note: 'Federal AML/CFT Registered' },
+  { icon: 'currency_exchange', name: 'Federal Tax Authority', note: 'FTA Tax Agent Network' },
+  { icon: 'health_and_safety', name: 'Dubai Health Authority', note: 'Medical & Pharma Clearances' },
+  { icon: 'domain', name: 'Dubai Municipality', note: 'Montaji & Industry Approvals' },
+];
+
+const gridDivisions = divisions.slice(0, 6);
+const featured = divisions[6];
+---
+<Base
+  title="Trustnex Business Solutions"
+  description="Trustnex Business Solutions is a Dubai corporate advisory firm for company formation, product approvals, certification, corporate tax & VAT, audit, legal documentation, IP and corporate banking across UAE mainland and free zones."
+>
+  <!-- ================= HERO ================= -->
+  <section class="hero bg-navy" aria-roledescription="carousel" aria-label="Highlights" data-carousel>
+    <div class="hero__media" aria-hidden="true">
+      {slides.map((s, i) => (
+        <div class:list={['hero__bg', `hero__bg--${s.overlay}`, { 'is-active': i === 0 }]} data-slide-bg>
+          <Image src={s.image} alt="" widths={[960, 1440, 1920, 2560]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
+        </div>
+      ))}
+    </div>
+
+    <div class="container hero__inner">
+      <div class="hero__top">
+        <span class="pill pill--outline-dark"><span class="dot"></span>Trustnex • Premier UAE Business Solutions</span>
+        <div class="hero__controls">
+          <button type="button" class="hero__arrow" data-prev aria-label="Previous slide"><Icon name="chevron_left" /></button>
+          <div class="hero__dots" role="tablist" aria-label="Choose slide">
+            {slides.map((_, i) => (
+              <button type="button" role="tab" class:list={['hero__dot', { 'is-active': i === 0 }]} aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Slide ${i + 1}`} data-dot={i}></button>
+            ))}
+          </div>
+          <button type="button" class="hero__arrow" data-next aria-label="Next slide"><Icon name="chevron_right" /></button>
+        </div>
+      </div>
+
+      <div class="hero__main">
+        <div class="hero__slides" aria-live="polite">
+          {slides.map((s, i) => (
+            <div class:list={['hero__slide', { 'is-active': i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`} aria-hidden={i === 0 ? undefined : 'true'} data-slide>
+              {i === 0
+                ? <h1 class="display">{s.title} <em>{s.em}</em></h1>
+                : <p class="display" role="heading" aria-level="2">{s.title} <em>{s.em}</em></p>}
+              <p class="lead">{s.lead}</p>
+              <div class="hero__actions">
+                <a href={url('/contact#consultation')} class="btn btn--gold btn--caps btn--lg" tabindex={i === 0 ? undefined : -1}>Get a Free Consultation <Icon name="arrow_forward" class="icon--arrow" /></a>
+                <a href={url('/services')} class="btn btn--ghost-dark btn--caps btn--lg" tabindex={i === 0 ? undefined : -1}>Explore Our Services <Icon name="expand_more" /></a>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <aside class="readiness" aria-label="Trustnex readiness">
+          <div class="readiness__head">
+            <span><span class="dot"></span>Trustnex Readiness</span>
+            <Icon name="verified_user" />
+          </div>
+          <div class="meter">
+            <div class="meter__row"><span>Ministry Approval Turnaround</span><strong>Fast-Track • 48 Hrs</strong></div>
+            <div class="meter__bar"><span style="width: 94%"></span></div>
+          </div>
+          <div class="meter">
+            <div class="meter__row"><span>Compliance Audit Pass Rate</span><strong>100.0%</strong></div>
+            <div class="meter__bar"><span style="width: 100%"></span></div>
+          </div>
+          <div class="readiness__reach">
+            <Icon name="account_balance" />
+            <div>
+              <strong>Full UAE Jurisdictional Reach</strong>
+              <span>ADGM • DIFC • DED • 40+ Free Zones</span>
+            </div>
+          </div>
+          <div class="readiness__progress" aria-hidden="true"><span data-progress></span></div>
+        </aside>
+      </div>
+
+      <ul class="hero__stats">
+        {heroStats.map((s) => (
+          <li class="hero-stat">
+            <span class="hero-stat__value">{s.value}</span>
+            <span class="hero-stat__label">{s.label}</span>
+            <span class="hero-stat__note">{s.note}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= INTRO ================= -->
+  <section class="section">
+    <div class="container intro">
+      <div class="intro__copy reveal">
+        <span class="eyebrow eyebrow--rule">Trustnex Business Solutions</span>
+        <h2 class="h2 intro__title">Building Powerful, Resilient Brands in Dubai's Fast-Paced Market</h2>
+        <p class="lead">Trustnex Business Solutions is your strategic partner for building powerful, globally competitive brands in Dubai’s fast-paced market. The firm delivers end-to-end corporate solutions including product registration, accounting, VAT and corporate tax compliance, annual audits, international standardization, and legal support.</p>
+        <div class="grid grid-2 intro__pillars">
+          {pillars.map((p) => (
+            <div class="pillar card">
+              <span class="icon-tile icon-tile--sm icon-tile--amber"><Icon name={p.icon} /></span>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <figure class="impact reveal">
+        <Image src={boardroom} alt="Trustnex advisors meeting with clients in a Dubai boardroom overlooking the Burj Khalifa" widths={[600, 900, 1200]} sizes="(max-width: 960px) 100vw, 560px" class="impact__img" />
+        <figcaption class="impact__card">
+          <div class="impact__head">
+            <span class="eyebrow">Client Impact Highlight</span>
+            <span class="impact__tag">Q1 • Active Advisory</span>
+          </div>
+          <dl class="impact__stats">
+            <div><dt>Average Full Setup</dt><dd>14 Days</dd></div>
+            <div><dt>Regulated Assets</dt><dd>AED 4.2B+</dd></div>
+            <div><dt>Global Jurisdictions</dt><dd>45+</dd></div>
+          </dl>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= PRACTICE SUITES ================= -->
+  <section class="section bg-low" id="practice">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow eyebrow--rule">Practice Suites</span>
+        <h2 class="h2">Comprehensive Corporate Infrastructure</h2>
+        <p class="lead">Seven specialized advisory divisions engineered by Trustnex Business Solutions to eliminate regulatory friction and scale enterprise operations within the United Arab Emirates.</p>
+      </div>
+
+      <div class="grid grid-3">
+        {gridDivisions.map((d, i) => (
+          <article class="division card reveal">
+            <span class="icon-tile"><Icon name={d.icon} /></span>
+            <p class="division__num">Division {String(i + 1).padStart(2, '0')}</p>
+            <h3 class="division__title">{d.title}</h3>
+            <p class="division__text">{d.summary}</p>
+            <ul class="chips">{d.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+            <a href={url(`/services#${d.id}`)} class="link-arrow division__link">{d.cta} <Icon name="arrow_forward" /></a>
+          </article>
+        ))}
+      </div>
+
+      <article class="division division--wide card reveal">
+        <div>
+          <span class="icon-tile"><Icon name={featured.icon} /></span>
+          <p class="division__num">Division 07</p>
+          <h3 class="division__title serif">{featured.title}</h3>
+          <p class="division__text">{featured.summary}</p>
+          <ul class="chips">{featured.tags.map((t) => <li class="chip">{t}</li>)}</ul>
+        </div>
+        <a href={url(`/services#${featured.id}`)} class="btn btn--caps">{featured.cta} <Icon name="arrow_forward" class="icon--arrow" /></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= AUTHORITIES + TESTIMONIAL ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--center reveal">
+        <span class="eyebrow">Regulatory Integration • Accreditations</span>
+        <h2 class="h2">Institutional Authorities We Direct-Liaise With</h2>
+        <p class="muted">Trustnex operates under official credentials across major sovereign bodies in the UAE ecosystem.</p>
+      </div>
+
+      <ul class="grid grid-5 authorities">
+        {authorities.map((a) => (
+          <li class="authority reveal">
+            <Icon name={a.icon} />
+            <strong>{a.name}</strong>
+            <span>{a.note}</span>
+          </li>
+        ))}
+      </ul>
+
+      <figure class="testimonial card reveal">
+        <div class="testimonial__person">
+          <Image src={testimonialImg} alt="" width={64} height={64} densities={[1, 2]} class="testimonial__avatar" />
+          <figcaption>
+            <strong>Marcus Vance</strong>
+            <span class="testimonial__role">Managing Director • Vance Global Holdings (DIFC)</span>
+            <span class="stars" role="img" aria-label="Rated 5 out of 5">
+              {[1, 2, 3, 4, 5].map(() => <Icon name="star" filled />)}
+            </span>
+          </figcaption>
+        </div>
+        <blockquote>
+          <Icon name="format_quote" filled class="testimonial__mark" />
+          <p>“Transitioning our European holding structures into Dubai appeared laden with regulatory bottlenecks until Trustnex Business Solutions took charge. Within under three weeks, our dual-license mainland presence and DIFC holding entity were fully operational, accompanied by corporate tier-1 bank allocations. Their sovereign liaison is second to none.”</p>
+        </blockquote>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section bg-navy cta">
+    <div class="container cta__inner reveal">
+      <span class="pill pill--outline-dark"><Icon name="schedule" />Confidential Initial Consultation</span>
+      <h2 class="h1">Ready to Establish Your Sovereign Commercial Foothold in the UAE?</h2>
+      <p class="lead">Speak directly with a senior corporate structuring director at Trustnex. Receive a tailored feasibility matrix covering optimal legal jurisdiction, corporate tax framing, and licensing timeline.</p>
+      <div class="cta__actions">
+        <a href={url('/contact#consultation')} class="btn btn--gold btn--caps btn--lg">Book Your Strategic Consultation Today <Icon name="calendar_month" /></a>
+        <a href={site.phoneHref} class="btn btn--ghost-dark btn--caps btn--lg"><Icon name="call" /> Call Desk: {site.phone}</a>
+      </div>
+      <ul class="trust-row">
+        <li><Icon name="lock" />Complete NDA Protected</li>
+        <li><Icon name="bolt" />Rapid Response Within 2 Hours</li>
+        <li><Icon name="verified" />DED Licensed Corporate Agent</li>
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; isolation: isolate; }
+  .hero__media, .hero__bg { position: absolute; inset: 0; }
+  .hero__media { z-index: -1; background: var(--navy); }
+  .hero__bg { opacity: 0; transition: opacity 1s ease; }
+  .hero__bg.is-active { opacity: 1; }
+  .hero__bg img { width: 100%; height: 100%; object-fit: cover; }
+  .hero__bg::after { content: ''; position: absolute; inset: 0; }
+  .hero__bg--soft::after { background: linear-gradient(90deg, rgba(14,28,47,.72) 0%, rgba(14,28,47,.35) 60%, rgba(14,28,47,.2) 100%), linear-gradient(0deg, rgba(14,28,47,.9) 0%, transparent 35%); }
+  .hero__bg--strong::after { background: linear-gradient(90deg, rgba(14,28,47,.94) 0%, rgba(14,28,47,.8) 55%, rgba(14,28,47,.6) 100%), linear-gradient(0deg, rgba(14,28,47,.95) 0%, transparent 40%); }
+
+  .hero__inner { padding-block: 32px 80px; }
+  .hero__top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .hero__controls {
+    display: flex; align-items: center; gap: 12px; padding: 6px;
+    border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15);
+  }
+  .hero__arrow { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 8px; color: #fff; transition: background-color .2s; }
+  .hero__arrow:hover { background: rgba(255,255,255,.12); }
+  .hero__dots { display: flex; gap: 6px; padding-inline: 8px; }
+  .hero__dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,.35); transition: width .3s ease, background-color .3s ease; }
+  .hero__dot.is-active { width: 28px; background: var(--gold-light); }
+
+  .hero__main { display: grid; grid-template-columns: minmax(0, 1fr) 362px; gap: 48px; align-items: end; margin-top: 36px; }
+  .hero__slides { display: grid; }
+  .hero__slide { grid-area: 1 / 1; display: grid; gap: 28px; align-content: start; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity .6s ease, transform .6s ease, visibility .6s; }
+  .hero__slide.is-active { opacity: 1; visibility: visible; transform: none; }
+  .hero__slide .display { max-width: 760px; }
+  .hero__slide .lead { max-width: 680px; color: #b5bdc9; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+
+  .readiness {
+    position: relative; display: grid; gap: 20px; padding: 24px;
+    background: rgba(14, 28, 47, 0.82); border: 1px solid rgba(255,255,255,.12); border-radius: 12px;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-lg);
+  }
+  .readiness__head { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-light); }
+  .readiness__head > span { display: inline-flex; align-items: center; gap: 8px; }
+  .readiness__head .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold-light); }
+  .readiness__head .icon { font-size: 22px; }
+  .meter__row { display: flex; justify-content: space-between; gap: 12px; font-size: 0.8125rem; color: var(--ink-on-dark-2); }
+  .meter__row strong { color: var(--gold-light); font-size: 0.75rem; letter-spacing: .06em; font-weight: 700; white-space: nowrap; }
+  .meter__bar { margin-top: 10px; height: 4px; border-radius: 4px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .meter__bar span { display: block; height: 100%; background: var(--gold-light); border-radius: inherit; }
+  .readiness__reach { display: flex; gap: 14px; align-items: center; padding: 16px; border-radius: 8px; background: rgba(255,255,255,.06); }
+  .readiness__reach .icon { font-size: 28px; color: var(--gold-light); }
+  .readiness__reach div { display: grid; gap: 2px; }
+  .readiness__reach strong { font-size: 0.875rem; font-weight: 600; }
+  .readiness__reach div > span { font-size: 0.8125rem; color: var(--ink-on-dark-2); }
+  .readiness__progress { height: 3px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; }
+  .readiness__progress span { display: block; height: 100%; width: 0; background: var(--gold-light); }
+
+  .hero__stats {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
+    margin-top: 64px; padding-top: 48px; border-top: 1px solid rgba(255,255,255,.12);
+  }
+  .hero-stat { display: grid; gap: 4px; align-content: start; padding: 28px 20px; border-radius: 4px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); }
+  .hero-stat__value { font-family: var(--font-serif); font-size: 1.875rem; color: var(--gold-light); line-height: 1.2; margin-bottom: 8px; }
+  .hero-stat__label { font-size: 0.75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; }
+  .hero-stat__note { font-size: 0.8125rem; color: var(--ink-on-dark-2); }
+
+  @media (max-width: 1080px) {
+    .hero__main { grid-template-columns: 1fr; align-items: start; }
+    .readiness { max-width: 480px; }
+    .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .hero__top { flex-direction: column; align-items: flex-start; }
+    .hero__controls { order: 2; }
+    .hero__actions .btn { width: 100%; }
+    .hero__stats { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .hero-stat { padding: 20px 16px; }
+    .hero-stat__value { font-size: 1.5rem; }
+  }
+
+  /* ---------- Intro ---------- */
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: 64px; align-items: center; }
+  .intro__copy { display: grid; gap: 24px; justify-items: start; }
+  .intro__title { font-size: clamp(2rem, 3.4vw, 2.75rem); }
+  .intro__pillars { margin-top: 16px; width: 100%; gap: 16px; }
+  .pillar { padding: 20px; border-radius: 4px; display: grid; gap: 8px; align-content: start; }
+  .pillar .icon-tile { margin-bottom: 12px; }
+  .pillar h3 { font-size: 1.0625rem; font-weight: 600; }
+  .pillar p { font-size: 0.875rem; color: var(--ink-2); line-height: 1.55; }
+
+  .impact { position: relative; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--navy); }
+  .impact__img { width: 100%; aspect-ratio: 560 / 640; object-fit: cover; }
+  .impact::after { content: ''; position: absolute; inset: 50% 0 0; background: linear-gradient(0deg, rgba(14,28,47,.85), transparent); pointer-events: none; }
+  .impact__card {
+    position: absolute; left: 24px; right: 24px; bottom: 24px; z-index: 1;
+    padding: 20px 24px; border-radius: 8px; background: rgba(242, 244, 246, 0.96);
+  }
+  .impact__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .impact__head .eyebrow { font-size: 0.6875rem; }
+  .impact__tag { font-size: 0.75rem; padding: 2px 8px; background: var(--gold-tint); color: var(--gold); border-radius: 2px; }
+  .impact__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; text-align: center; }
+  .impact__stats div { display: flex; flex-direction: column-reverse; }
+  .impact__stats dd { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .impact__stats dt { font-size: 0.8125rem; color: var(--ink-2); }
+  @media (max-width: 960px) { .intro { grid-template-columns: 1fr; } .impact { max-width: 560px; } }
+  @media (max-width: 480px) { .impact__stats dd { font-size: 1.125rem; } .impact__stats dt { font-size: 0.6875rem; } .impact__card { left: 12px; right: 12px; bottom: 12px; padding: 16px; } }
+
+  /* ---------- Divisions ---------- */
+  .division { padding: 32px; display: flex; flex-direction: column; gap: 0; border-radius: 8px; transition: transform .25s ease, box-shadow .25s ease; }
+  .division:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .division .icon-tile { margin-bottom: 24px; }
+  .division__num { font-size: 0.75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+  .division__title { margin-top: 8px; font-size: 1.25rem; font-weight: 600; line-height: 1.3; }
+  .division__text { margin-top: 16px; color: var(--ink-2); line-height: 1.6; }
+  .division .chips { margin-top: 24px; }
+  .division__link { margin-top: auto; padding-top: 40px; }
+  .division--wide { margin-top: 24px; flex-direction: row; align-items: center; justify-content: space-between; gap: 48px; }
+  .division--wide > div { max-width: 720px; }
+  .division--wide .division__title { font-size: 1.5rem; font-weight: 500; }
+  .division--wide .btn { flex-shrink: 0; }
+  @media (max-width: 860px) { .division--wide { flex-direction: column; align-items: flex-start; gap: 32px; } }
+  @media (max-width: 480px) { .division { padding: 24px; } }
+
+  /* ---------- Authorities ---------- */
+  .authorities { gap: 24px; }
+  .authority {
+    display: grid; justify-items: center; align-content: center; gap: 6px; text-align: center;
+    padding: 28px 16px; border-radius: 8px; background: var(--surface-low); min-height: 156px;
+  }
+  .authority .icon { font-size: 34px; color: var(--gold); margin-bottom: 8px; }
+  .authority strong { font-size: 0.9375rem; font-weight: 600; }
+  .authority > span { font-size: 0.8125rem; color: var(--ink-2); }
+
+  .testimonial { margin-top: 64px; padding: 56px; border-radius: 16px; display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 48px; align-items: center; box-shadow: var(--shadow); }
+  .testimonial__person { display: grid; gap: 16px; }
+  .testimonial__avatar { width: 64px; height: 64px; border-radius: 12px; object-fit: cover; box-shadow: var(--shadow-sm); }
+  .testimonial figcaption { display: grid; gap: 2px; }
+  .testimonial figcaption strong { font-size: 1.0625rem; font-weight: 600; }
+  .testimonial__role { font-size: 0.8125rem; color: var(--gold); }
+  .stars { display: inline-flex; gap: 2px; margin-top: 8px; color: var(--gold); }
+  .stars .icon { font-size: 20px; }
+  .testimonial blockquote { display: grid; gap: 12px; }
+  .testimonial__mark { font-size: 40px; color: var(--gold-light); }
+  .testimonial blockquote p { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.125rem, 1.8vw, 1.375rem); line-height: 1.65; color: var(--ink); }
+  @media (max-width: 900px) { .testimonial { grid-template-columns: 1fr; padding: 32px; gap: 24px; } .testimonial__person { order: 2; } }
+
+  /* ---------- CTA ---------- */
+  .cta__inner { display: grid; justify-items: center; text-align: center; gap: 28px; max-width: 880px; }
+  .cta .h1 { font-size: clamp(2rem, 4.4vw, 3.5rem); }
+  .cta .lead { max-width: 680px; }
+  .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 8px; }
+  .cta .trust-row { justify-content: center; margin-top: 16px; }
+  @media (max-width: 560px) { .cta__actions .btn { width: 100%; } }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-carousel]');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const bgs = [...root.querySelectorAll<HTMLElement>('[data-slide-bg]')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('[data-dot]')];
+    const progress = root.querySelector<HTMLElement>('[data-progress]');
+    const DURATION = 7000;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let index = 0;
+    let start = performance.now();
+    let paused = reduced;
+
+    const show = (next: number) => {
+      index = (next + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const active = i === index;
+        s.classList.toggle('is-active', active);
+        if (active) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        s.querySelectorAll('a').forEach((a) => (active ? a.removeAttribute('tabindex') : a.setAttribute('tabindex', '-1')));
+      });
+      bgs.forEach((b, i) => b.classList.toggle('is-active', i === index));
+      dots.forEach((d, i) => { d.classList.toggle('is-active', i === index); d.setAttribute('aria-selected', String(i === index)); });
+      start = performance.now();
+    };
+
+    root.querySelector('[data-prev]')?.addEventListener('click', () => show(index - 1));
+    root.querySelector('[data-next]')?.addEventListener('click', () => show(index + 1));
+    dots.forEach((d) => d.addEventListener('click', () => show(Number(d.dataset.dot))));
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = reduced; start = performance.now() - elapsed; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', () => { paused = reduced; start = performance.now() - elapsed; });
+
+    let elapsed = 0;
+    const tick = (now: number) => {
+      if (!paused && !document.hidden) {
+        elapsed = now - start;
+        if (elapsed >= DURATION) { show(index + 1); elapsed = 0; }
+      } else {
+        start = now - elapsed;
+      }
+      if (progress) progress.style.width = `${Math.min(100, (elapsed / DURATION) * 100)}%`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>
